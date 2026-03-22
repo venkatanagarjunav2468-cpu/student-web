@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+
+  <style>
+    body {
+      height: 100vh;
+      background: linear-gradient(120deg, #ff7e5f, #feb47b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      width: 300px;
+      color: white;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: white;
+      color: #ff7e5f;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    a {
+      color: white;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Create Account</h2>
+
+    <input type="text" id="newUser" placeholder="Username">
+    <input type="password" id="newPass" placeholder="Password">
+    <input type="text" id="mobile" placeholder="Mobile Number">
+
+    <button onclick="register()">Register</button>
+
+    <a href="login.html">Back to Login</a>
+  </div>
+
+  <script>
+    function register() {
+      let user = document.getElementById("newUser").value;
+      let pass = document.getElementById("newPass").value;
+      let mobile = document.getElementById("mobile").value;
+
+      if (user === "" || pass === "" || mobile === "") {
+        alert("Fill all fields!");
+        return;
+      }
+
+      // Save in browser (temporary)
+      localStorage.setItem("username", user);
+      localStorage.setItem("password", pass);
+      localStorage.setItem("mobile", mobile);
+
+      alert("Account Created Successfully!");
+      window.location.href = "dashboard.html"; // Redirect to dashboard
+    }
+  </script>
+
+</body>
+</html>

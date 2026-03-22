@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+
+  <style>
+    body {
+      height: 100vh;
+      background: linear-gradient(120deg, #00c6ff, #0072ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      width: 300px;
+      color: white;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: white;
+      color: #0072ff;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    a {
+      color: white;
+      display: block;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+    <a href="forgot.html">Forgot Password?</a>
+    <a href="register.html">Create Account</a>
+  </div>
+
+  <script>
+    function login() {
+      let username = document.getElementById("username").value;
+      let password = document.getElementById("password").value;
+
+      let storedUser = localStorage.getItem("username");
+      let storedPass = localStorage.getItem("password");
+
+      if (username === "" || password === "") {
+        alert("Please enter all fields!");
+        return;
+      }
+
+      if (username === storedUser && password === storedPass) {
+        alert("Login Successful!");
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Invalid Username or Password");
+      }
+    }
+  </script>
+
+</body>
+</html>

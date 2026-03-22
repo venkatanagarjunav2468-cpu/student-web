@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Performance Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+}
+
+.header {
+    background: #7b1fa2;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 10px;
+    padding: 10px;
+}
+
+/* Sidebar */
+.sidebar {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.card {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* Main Grid */
+.main {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.chart-box {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+h4 {
+    margin: 5px 0;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    Student Performance Analysis - Portuguese
+</div>
+
+<div class="container">
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="card">
+            <h4>Average of G1</h4>
+            <h2>11.40</h2>
+        </div>
+        <div class="card">
+            <h4>Average of G2</h4>
+            <h2>11.57</h2>
+        </div>
+        <div class="card">
+            <h4>Average of G3</h4>
+            <h2>11.91</h2>
+        </div>
+    </div>
+
+    <!-- Main Charts -->
+    <div class="main">
+
+        <div class="chart-box">
+            <h4>Absences vs G3</h4>
+            <canvas id="chart1"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h4>Average by Age</h4>
+            <canvas id="chart2"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h4>G3 by Paid Classes</h4>
+            <canvas id="chart3"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h4>Failures vs G3</h4>
+            <canvas id="chart4"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h4>Family Support</h4>
+            <canvas id="chart5"></canvas>
+        </div>
+
+        <div class="chart-box">
+            <h4>School Support</h4>
+            <canvas id="chart6"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+// Chart 1 - Scatter
+new Chart(document.getElementById("chart1"), {
+    type: 'scatter',
+    data: {
+        datasets: [{
+            label: 'Students',
+            data: [
+                {x: 5, y: 12}, {x: 10, y: 14}, {x: 20, y: 10},
+                {x: 15, y: 16}, {x: 25, y: 8}
+            ],
+            backgroundColor: 'purple'
+        }]
+    }
+});
+
+// Chart 2 - Bar
+new Chart(document.getElementById("chart2"), {
+    type: 'bar',
+    data: {
+        labels: ["15", "16", "17", "18"],
+        datasets: [{
+            label: 'Marks',
+            data: [12, 13, 11, 10],
+            backgroundColor: 'orange'
+        }]
+    }
+});
+
+// Chart 3 - Pie
+new Chart(document.getElementById("chart3"), {
+    type: 'pie',
+    data: {
+        labels: ["Paid", "Not Paid"],
+        datasets: [{
+            data: [60, 40],
+            backgroundColor: ['red', 'blue']
+        }]
+    }
+});
+
+// Chart 4 - Bar
+new Chart(document.getElementById("chart4"), {
+    type: 'bar',
+    data: {
+        labels: ["0", "1", "2", "3"],
+        datasets: [{
+            data: [12, 9, 8, 7],
+            backgroundColor: 'green'
+        }]
+    }
+});
+
+// Chart 5 - Doughnut
+new Chart(document.getElementById("chart5"), {
+    type: 'doughnut',
+    data: {
+        labels: ["Yes", "No"],
+        datasets: [{
+            data: [70, 30],
+            backgroundColor: ['pink', 'gray']
+        }]
+    }
+});
+
+// Chart 6 - Doughnut
+new Chart(document.getElementById("chart6"), {
+    type: 'doughnut',
+    data: {
+        labels: ["Yes", "No"],
+        datasets: [{
+            data: [55, 45],
+            backgroundColor: ['blue', 'orange']
+        }]
+    }
+});
+
+</script>
+
+</body>
+</html>

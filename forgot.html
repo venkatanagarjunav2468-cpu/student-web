@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forgot Password</title>
+
+  <style>
+    body {
+      height: 100vh;
+      background: linear-gradient(120deg, #ff6a00, #ee0979);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.2);
+      padding: 30px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      text-align: center;
+      width: 300px;
+      color: white;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      background: white;
+      color: #ee0979;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box">
+    <h2>Forgot Password</h2>
+
+    <input type="text" id="mobile" placeholder="Enter Mobile Number">
+    <button onclick="sendOTP()">Send OTP</button>
+
+    <div id="otpSection" style="display:none;">
+      <input type="text" id="otpInput" placeholder="Enter OTP">
+      <button onclick="verifyOTP()">Verify OTP</button>
+    </div>
+
+    <div id="resetSection" style="display:none;">
+      <input type="password" id="newPass" placeholder="New Password">
+      <button onclick="resetPassword()">Reset Password</button>
+    </div>
+  </div>
+
+  <script>
+    let generatedOTP = "";
+
+    function sendOTP() {
+      let mobile = document.getElementById("mobile").value;
+      let savedMobile = localStorage.getItem("mobile");
+
+      if (mobile === "") {
+        alert("Enter mobile number!");
+        return;
+      }
+
+      if (mobile !== savedMobile) {
+        alert("Mobile number not found!");
+        return;
+      }
+
+      // Generate OTP
+      generatedOTP = Math.floor(100000 + Math.random() * 900000);
+
+      alert("Your OTP is: " + generatedOTP); // simulate SMS
+
+      document.getElementById("otpSection").style.display = "block";
+    }
+
+    function verifyOTP() {
+      let userOTP = document.getElementById("otpInput").value;
+
+      if (userOTP == generatedOTP) {
+        alert("OTP Verified!");
+        document.getElementById("resetSection").style.display = "block";
+      } else {
+        alert("Wrong OTP!");
+      }
+    }
+
+    function resetPassword() {
+      let newPass = document.getElementById("newPass").value;
+
+      if (newPass === "") {
+        alert("Enter new password!");
+        return;
+      }
+
+      localStorage.setItem("password", newPass);
+
+      alert("Password Reset Successful!");
+      window.location.href = "login.html";
+    }
+  </script>
+
+</body>
+</html>
